@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium CBT - Medical Laboratory Science Officers Cadre CBT Mock Examinations</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+/* Mobile-safe patch */
+@media (max-width: 820px){
+  html,body{overflow-x:hidden !important}
+  body{padding-bottom:max(16px, env(safe-area-inset-bottom)) !important}
+  .shell,.container{padding:12px !important;padding-bottom:24px !important}
+  .hero,.card{padding:16px !important;border-radius:20px !important}
+  .layout,.exam-layout,.grid,.authGrid,.resultGrid,.gl-cards,.summary-grid{grid-template-columns:1fr !important}
+  .dashboard,.topbar{position:static !important;top:auto !important;grid-template-columns:1fr !important;align-items:stretch !important}
+  .metric,.timer,.timerBox{min-height:auto !important}
+  .question-card{min-height:auto !important;padding-bottom:18px !important;overflow:visible !important}
+  .questionText,.question-text{font-size:1rem !important;line-height:1.65 !important;word-break:break-word}
+  #optionsBox{display:grid !important;gap:10px !important}
+  .option{padding:12px !important;align-items:flex-start !important}
+  .navRow,.nav-row{position:static !important;display:grid !important;grid-template-columns:1fr !important;gap:10px !important;margin-top:16px !important}
+  .navRow .btn,.nav-row .btn,.navRow button,.nav-row button,.finishBtn,#prevBtn,#nextBtn,#finishBtn{width:100% !important;min-height:48px !important}
+  .palette{position:static !important;top:auto !important;order:2 !important}
+  .pal-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .setup{max-width:none !important}
+  input,select,button{font-size:16px !important}
+}
+@media (max-width: 480px){
+  .shell,.container{padding:10px !important}
+  .hero h1{font-size:1.35rem !important}
+  .questionText,.question-text{font-size:.98rem !important}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .pal-btn{height:40px !important}
+}
+
+</style>
+  <script>
+window.QUESTION_BANK = {
+  "GL 7-10": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 7-10",
+      "question": "Which anticoagulant is commonly used for full blood count (FBC)?",
+      "options": [
+        "Sodium fluoride",
+        "EDTA",
+        "Citrate",
+        "Heparin"
+      ],
+      "correctAnswer": "B",
+      "explanation": "EDTA preserves cellular morphology and prevents clotting by chelating calcium, making it the preferred anticoagulant for hematology tests such as FBC."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 7-10",
+      "question": "A patient presents with severe fatigue and shortness of breath. Laboratory findings show a markedly reduced hemoglobin concentration. Which primary function of red blood cells is most likely affected?",
+      "options": [
+        "Blood clot formation",
+        "Oxygen transport",
+        "Antibody production",
+        "Hormone secretion"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Reduced hemoglobin impairs oxygen transport to body tissues, resulting in fatigue and dyspnea."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 7-10",
+      "question": "Which microorganism is identified by Ziehl–Neelsen staining?",
+      "options": [
+        "Staphylococcus aureus",
+        "Escherichia coli",
+        "Mycobacterium tuberculosis",
+        "Candida albicans"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Ziehl–Neelsen stain is used to identify acid-fast bacilli, particularly Mycobacterium tuberculosis."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 7-10",
+      "question": "What is the normal adult hemoglobin range for females?",
+      "options": [
+        "5–8 g/dL",
+        "8–10 g/dL",
+        "12–16 g/dL",
+        "18–22 g/dL"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The normal hemoglobin range for adult females is approximately 12–16 g/dL, though slight variations exist between laboratories."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 7-10",
+      "question": "A patient develops jaundice following excessive destruction of red blood cells. Which organ plays the most important role in processing the resulting bilirubin?",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Pancreas",
+        "Heart"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The liver metabolizes bilirubin derived from hemoglobin breakdown and facilitates its excretion."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 7-10",
+      "question": "Gram-positive bacteria retain which color after Gram staining?",
+      "options": [
+        "Green",
+        "Red",
+        "Brown",
+        "Purple"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Gram-positive bacteria retain crystal violet stain because of their thick peptidoglycan cell wall."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 7-10",
+      "question": "Which blood group is regarded as the universal donor?",
+      "options": [
+        "AB positive",
+        "O negative",
+        "A positive",
+        "B negative"
+      ],
+      "correctAnswer": "B",
+      "explanation": "O negative blood lacks A, B, and Rh antigens, reducing the likelihood of transfusion reactions."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 7-10",
+      "question": "The microscope objective commonly used for oil immersion is:",
+      "options": [
+        "×4",
+        "×10",
+        "×40",
+        "×100"
+      ],
+      "correctAnswer": "D",
+      "explanation": "The ×100 objective lens is designed for oil immersion to improve resolution during microscopic examination."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 7-10",
+      "question": "A febrile patient from a malaria-endemic area is referred for laboratory investigation. Microscopy reveals intracellular ring forms within red blood cells. Which organism is the most likely cause?",
+      "options": [
+        "Entamoeba histolytica",
+        "Trypanosoma brucei",
+        "Schistosoma haematobium",
+        "Plasmodium species"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ring forms within erythrocytes are characteristic of Plasmodium infection."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 7-10",
+      "question": "Which test is commonly used to diagnose diabetes mellitus?",
+      "options": [
+        "ESR",
+        "Fasting Blood Glucose",
+        "Bleeding Time",
+        "Prothrombin Time"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Fasting blood glucose testing measures blood sugar levels after fasting and is widely used in diabetes diagnosis."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 7-10",
+      "question": "The main purpose of autoclaving is to:",
+      "options": [
+        "Dry specimens",
+        "Cool reagents",
+        "Sterilize equipment",
+        "Separate plasma"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Autoclaving uses steam under pressure to destroy microorganisms and spores."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 7-10",
+      "question": "Which white blood cell is primarily involved in allergic reactions?",
+      "options": [
+        "Neutrophil",
+        "Eosinophil",
+        "Monocyte",
+        "Lymphocyte"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Eosinophils play major roles in allergic reactions and parasitic infections."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 7-10",
+      "question": "The normal pH of human blood is approximately:",
+      "options": [
+        "5.5",
+        "6.2",
+        "7.4",
+        "8.5"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Normal arterial blood pH ranges from 7.35 to 7.45."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 7-10",
+      "question": "Which hepatitis virus is mainly transmitted through contaminated water?",
+      "options": [
+        "Hepatitis B",
+        "Hepatitis C",
+        "Hepatitis D",
+        "Hepatitis A"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Hepatitis A spreads primarily through the fecal-oral route via contaminated food or water."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 7-10",
+      "question": "A decrease in platelet count is known as:",
+      "options": [
+        "Leukocytosis",
+        "Polycythemia",
+        "Thrombocytopenia",
+        "Neutropenia"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Thrombocytopenia refers to reduced platelet levels, increasing bleeding risk."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 7-10",
+      "question": "Which anticoagulant is preferred for coagulation studies?",
+      "options": [
+        "EDTA",
+        "Sodium citrate",
+        "Heparin",
+        "Oxalate"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Sodium citrate preserves coagulation factors by reversibly binding calcium and is routinely used for PT and APTT testing."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 7-10",
+      "question": "A patient with blood group AB positive can receive blood from:",
+      "options": [
+        "Only AB positive donors",
+        "Only O negative donors",
+        "All blood groups",
+        "Only Rh-negative donors"
+      ],
+      "correctAnswer": "C",
+      "explanation": "AB positive individuals are universal recipients because they possess both A and B antigens and Rh factor, reducing antibody-mediated incompatibility."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 7-10",
+      "question": "The laboratory method commonly used for measuring glycated hemoglobin is:",
+      "options": [
+        "ESR",
+        "HbA1c assay",
+        "Bleeding time",
+        "Reticulocyte count"
+      ],
+      "correctAnswer": "B",
+      "explanation": "HbA1c reflects average blood glucose concentration over approximately 2–3 months and is useful in diabetes monitoring."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 7-10",
+      "question": "Which microorganism is most commonly associated with urinary tract infection?",
+      "options": [
+        "Neisseria gonorrhoeae",
+        "Salmonella typhi",
+        "Escherichia coli",
+        "Vibrio cholerae"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Escherichia coli accounts for the majority of community-acquired urinary tract infections due to its presence in gastrointestinal flora."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 7-10",
+      "question": "A patient presents with prolonged bleeding following a minor injury. Laboratory evaluation reveals a significantly reduced platelet count. Which platelet function is most likely impaired?",
+      "options": [
+        "Oxygen transport",
+        "Hormone secretion",
+        "Blood clot formation",
+        "Antibody production"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Platelets play a critical role in primary hemostasis and clot formation."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 7-10",
+      "question": "Which staining technique is commonly used to detect malaria parasites?",
+      "options": [
+        "Gram stain",
+        "Ziehl–Neelsen stain",
+        "Giemsa stain",
+        "Albert stain"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Giemsa stain enhances visualization of Plasmodium species in thick and thin blood films."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 7-10",
+      "question": "An increase in neutrophil count is referred to as:",
+      "options": [
+        "Neutropenia",
+        "Lymphocytosis",
+        "Eosinophilia",
+        "Neutrophilia"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Neutrophilia commonly occurs in bacterial infections, inflammation, and physiological stress."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 7-10",
+      "question": "Which laboratory equipment is primarily used to separate serum from blood?",
+      "options": [
+        "Autoclave",
+        "Incubator",
+        "Centrifuge",
+        "Water bath"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Centrifugation separates blood components based on density differences."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 7-10",
+      "question": "The causative organism of typhoid fever is:",
+      "options": [
+        "Shigella dysenteriae",
+        "Salmonella Typhi",
+        "Staphylococcus aureus",
+        "Klebsiella pneumoniae"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Typhoid fever is caused by Salmonella enterica serovar Typhi."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 7-10",
+      "question": "Which enzyme level is commonly elevated after myocardial infarction?",
+      "options": [
+        "ALT",
+        "ALP",
+        "CK-MB",
+        "Amylase"
+      ],
+      "correctAnswer": "C",
+      "explanation": "CK-MB is released from damaged cardiac muscle and is useful in myocardial infarction diagnosis."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 7-10",
+      "question": "The Rh blood group antigen is located on the:",
+      "options": [
+        "Plasma proteins",
+        "Platelet membrane",
+        "Red cell membrane",
+        "White blood cells"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Rh antigens are integral proteins present on erythrocyte membranes."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 7-10",
+      "question": "Which laboratory practice helps prevent cross contamination?",
+      "options": [
+        "Mouth pipetting",
+        "Reusing gloves",
+        "Proper hand hygiene",
+        "Mixing specimens"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Proper hand hygiene significantly reduces transmission of infectious agents within the laboratory."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 7-10",
+      "question": "The confirmatory test for HIV commonly relies on detection of:",
+      "options": [
+        "Electrolytes",
+        "Viral antibodies/antigens",
+        "Hemoglobin level",
+        "Platelet count"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Modern HIV confirmatory assays detect HIV antibodies and/or p24 antigen."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 7-10",
+      "question": "A stool specimen submitted for routine microscopy reveals motile trophozoites with ingested red blood cells. Which parasite is most likely present?",
+      "options": [
+        "Plasmodium falciparum",
+        "Wuchereria bancrofti",
+        "Entamoeba histolytica",
+        "Trypanosoma gambiense"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The presence of trophozoites containing ingested red blood cells is characteristic of Entamoeba histolytica."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 7-10",
+      "question": "Quality control in the laboratory is mainly intended to:",
+      "options": [
+        "Increase workload",
+        "Reduce staff strength",
+        "Ensure accuracy and reliability of results",
+        "Eliminate documentation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Quality control procedures monitor laboratory performance and maintain result reliability and precision."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 7-10",
+      "question": "A prolonged Prothrombin Time (PT) with a normal Activated Partial Thromboplastin Time (APTT) suggests deficiency of:",
+      "options": [
+        "Factor VIII",
+        "Factor IX",
+        "Factor VII",
+        "Factor XII"
+      ],
+      "correctAnswer": "C",
+      "explanation": "PT evaluates the extrinsic and common coagulation pathways. Factor VII deficiency selectively prolongs PT while APTT remains normal."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 7-10",
+      "question": "Which laboratory parameter is most useful for monitoring long-term glycemic control?",
+      "options": [
+        "Random blood glucose",
+        "Fasting blood glucose",
+        "Oral glucose tolerance test",
+        "HbA1c"
+      ],
+      "correctAnswer": "D",
+      "explanation": "HbA1c reflects average plasma glucose concentration over the lifespan of red blood cells, approximately 8–12 weeks."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 7-10",
+      "question": "The principle of ELISA is based primarily on:",
+      "options": [
+        "Complement fixation",
+        "Antigen-antibody reaction",
+        "Osmotic pressure",
+        "Electrophoresis"
+      ],
+      "correctAnswer": "B",
+      "explanation": "ELISA detects specific antigens or antibodies using enzyme-labeled immunologic reactions."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 7-10",
+      "question": "Which of the following organisms is acid-fast?",
+      "options": [
+        "Escherichia coli",
+        "Staphylococcus aureus",
+        "Mycobacterium tuberculosis",
+        "Streptococcus pyogenes"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Mycobacteria possess mycolic acid-rich cell walls that retain carbol fuchsin after acid-alcohol decolorization."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 7-10",
+      "question": "A blood film showing hypersegmented neutrophils is suggestive of:",
+      "options": [
+        "Iron deficiency anemia",
+        "Megaloblastic anemia",
+        "Sickle cell anemia",
+        "Aplastic anemia"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Hypersegmented neutrophils commonly occur in vitamin B12 or folate deficiency causing megaloblastic anemia."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 7-10",
+      "question": "Which biosafety cabinet provides maximum personnel, product, and environmental protection?",
+      "options": [
+        "Class I",
+        "Class II",
+        "Class III",
+        "Laminar flow hood"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Class III biosafety cabinets are gas-tight enclosed systems offering the highest biosafety protection."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 7-10",
+      "question": "The anticoagulant mechanism of EDTA involves:",
+      "options": [
+        "Protein denaturation",
+        "Chelation of calcium ions",
+        "Platelet activation",
+        "Neutralization of fibrinogen"
+      ],
+      "correctAnswer": "B",
+      "explanation": "EDTA prevents coagulation by binding calcium ions required for clotting cascade activation."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 7-10",
+      "question": "The confirmatory laboratory diagnosis of sickle cell disease is best achieved using:",
+      "options": [
+        "ESR",
+        "Osmotic fragility test",
+        "Hemoglobin electrophoresis",
+        "Bleeding time"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Hemoglobin electrophoresis separates hemoglobin variants and confirms HbS presence."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 7-10",
+      "question": "In PCR, the primary function of Taq polymerase is to:",
+      "options": [
+        "Break hydrogen bonds",
+        "Detect fluorescence",
+        "Amplify DNA strands",
+        "Denature proteins"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Taq polymerase synthesizes new DNA strands during amplification cycles in PCR."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 7-10",
+      "question": "A laboratory quality assurance program is primarily aimed at:",
+      "options": [
+        "Reducing staff salaries",
+        "Eliminating documentation",
+        "Increasing patient waiting time",
+        "Ensuring consistent laboratory performance"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Quality assurance encompasses systematic processes that maintain reliability and accuracy of laboratory services."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 7-10",
+      "question": "Which electrolyte imbalance is most associated with cardiac arrhythmias?",
+      "options": [
+        "Hyperkalemia",
+        "Hypercalcemia",
+        "Hypermagnesemia",
+        "Hyperphosphatemia"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Elevated potassium levels significantly affect cardiac conduction and may cause fatal arrhythmias."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 7-10",
+      "question": "Crossmatching in blood transfusion is mainly performed to detect:",
+      "options": [
+        "Platelet dysfunction",
+        "Red cell compatibility",
+        "White cell morphology",
+        "Serum electrolyte imbalance"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Crossmatching identifies incompatibilities between donor red cells and recipient serum."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 7-10",
+      "question": "Which staining method is most appropriate for fungal identification?",
+      "options": [
+        "Gram stain",
+        "Giemsa stain",
+        "Lactophenol cotton blue stain",
+        "Leishman stain"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Lactophenol cotton blue enhances fungal morphology for microscopic identification."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 7-10",
+      "question": "The laboratory finding most consistent with disseminated intravascular coagulation (DIC) is:",
+      "options": [
+        "Increased platelet count",
+        "Shortened clotting time",
+        "Elevated fibrin degradation products",
+        "Increased hemoglobin concentration"
+      ],
+      "correctAnswer": "C",
+      "explanation": "DIC causes widespread fibrin formation and breakdown, increasing fibrin degradation products and D-dimer levels."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 7-10",
+      "question": "The primary target cell of HIV is the:",
+      "options": [
+        "Neutrophil",
+        "CD4 T lymphocyte",
+        "Eosinophil",
+        "Platelet"
+      ],
+      "correctAnswer": "B",
+      "explanation": "HIV primarily infects CD4-positive T-helper lymphocytes leading to immunodeficiency."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 7-10",
+      "question": "Which parameter is most useful in assessing renal function?",
+      "options": [
+        "Serum bilirubin",
+        "Serum creatinine",
+        "ALT",
+        "Hemoglobin concentration"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Serum creatinine reflects glomerular filtration efficiency and is a key marker of renal function."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 7-10",
+      "question": "The presence of Reed–Sternberg cells is characteristic of:",
+      "options": [
+        "Burkitt lymphoma",
+        "Non-Hodgkin lymphoma",
+        "Hodgkin lymphoma",
+        "Multiple myeloma"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Reed–Sternberg cells are giant multinucleated cells considered diagnostic for Hodgkin lymphoma."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 7-10",
+      "question": "Internal quality control samples are analyzed primarily to:",
+      "options": [
+        "Diagnose patients",
+        "Validate reagent manufacturers",
+        "Monitor analytical performance",
+        "Replace calibration procedures"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Internal QC detects analytical errors and ensures test precision before patient results are released."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 7-10",
+      "question": "Which hepatitis virus has the highest likelihood of chronic infection?",
+      "options": [
+        "Hepatitis A virus",
+        "Hepatitis E virus",
+        "Hepatitis B virus",
+        "Hepatitis C virus"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Hepatitis C frequently progresses to chronic liver disease and cirrhosis."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 7-10",
+      "question": "In flow cytometry, cells are primarily analyzed based on:",
+      "options": [
+        "Weight and density",
+        "Electrical conductivity alone",
+        "Light scattering and fluorescence",
+        "Osmotic resistance"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Flow cytometry evaluates physical and immunologic properties of cells using laser light scattering and fluorescence signals."
+    }
+  ],
+  "GL 12-14": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory notices that two consecutive internal quality control results for serum potassium are outside ±2SD on the same side of the mean. Which Westgard rule has most likely been violated?",
+      "options": [
+        "10x rule",
+        "R4s rule",
+        "22s rule",
+        "41s rule"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The 22s rule is violated when two consecutive QC measurements exceed ±2SD on the same side of the mean, suggesting systematic analytical error."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood sample collected for potassium estimation shows visible hemolysis. The MOST likely effect is:",
+      "options": [
+        "Falsely decreased potassium result",
+        "Falsely elevated potassium result",
+        "No effect on potassium level",
+        "Complete clot prevention"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Hemolysis releases intracellular potassium from erythrocytes into serum or plasma, causing pseudohyperkalemia."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 12-14",
+      "question": "During malaria microscopy, a scientist reports trophozoites in a thick film but no parasites are seen by the supervisor on review. The BEST immediate action is to:",
+      "options": [
+        "Release the original result immediately",
+        "Repeat microscopy using a new smear and second reader",
+        "Ignore the discrepancy",
+        "Start antimalarial therapy directly"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Discrepant microscopy findings require repeat examination and independent verification to ensure diagnostic accuracy."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 12-14",
+      "question": "A refrigerator used for blood storage records a temperature of 10°C for several hours. The MOST appropriate action is to:",
+      "options": [
+        "Continue using all stored blood immediately",
+        "Freeze the blood units",
+        "Quarantine affected blood units pending evaluation",
+        "Add ice directly into blood bags"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Blood storage outside recommended temperature ranges may compromise product safety and requires quarantine and assessment."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory scientist repeatedly fails to document equipment maintenance. This primarily affects:",
+      "options": [
+        "Staff punctuality",
+        "Traceability and quality assurance",
+        "Blood grouping accuracy alone",
+        "Microscope illumination"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Maintenance documentation is essential for traceability, accreditation compliance, and audit readiness."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 12-14",
+      "question": "A diabetic patient has normal fasting blood glucose but persistently elevated HbA1c. The MOST likely explanation is:",
+      "options": [
+        "Recent short-term glucose control improvement",
+        "Acute malaria infection",
+        "Laboratory centrifuge failure",
+        "Platelet aggregation"
+      ],
+      "correctAnswer": "A",
+      "explanation": "HbA1c reflects long-term glycemic status, while fasting glucose reflects current glucose level."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 12-14",
+      "question": "An analyzer produces progressively increasing QC values over several days. This pattern most likely indicates:",
+      "options": [
+        "Random error",
+        "Clerical error",
+        "Calibration drift",
+        "Specimen contamination only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Progressive directional deviation in QC values commonly indicates calibration instability or drift."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 12-14",
+      "question": "Which situation presents the HIGHEST biosafety risk in a microbiology laboratory?",
+      "options": [
+        "Labeling specimens properly",
+        "Mouth pipetting infectious material",
+        "Wearing gloves during specimen handling",
+        "Daily disinfectant preparation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Mouth pipetting exposes personnel directly to infectious agents and is strictly prohibited."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood bank scientist observes a discrepancy between forward and reverse ABO grouping results in a patient recently transfused with packed red cells. The MOST appropriate next step is:",
+      "options": [
+        "Issue blood based on forward grouping alone",
+        "Repeat testing and investigate for mixed-cell population",
+        "Ignore reverse grouping findings",
+        "Assign Group O automatically"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Recent transfusion may create mixed-cell populations that cause ABO discrepancies requiring further investigation."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 12-14",
+      "question": "The MOST likely consequence of prolonged tourniquet application during venipuncture is:",
+      "options": [
+        "Hemodilution",
+        "Hemoconcentration",
+        "Reduced serum proteins",
+        "Decreased potassium"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Prolonged venous stasis increases concentration of proteins and cellular elements."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 12-14",
+      "question": "An HIV screening test is reactive while the confirmatory test is negative. The BEST interpretation is:",
+      "options": [
+        "Definitive HIV infection",
+        "False-positive screening result",
+        "Laboratory equipment destruction",
+        "Confirmed AIDS diagnosis"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Reactive screening tests require confirmatory testing because false positives may occur."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 12-14",
+      "question": "Which laboratory error phase accounts for the majority of diagnostic errors?",
+      "options": [
+        "Analytical phase",
+        "Post-analytical phase",
+        "Pre-analytical phase",
+        "Calibration phase only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Most laboratory errors occur before analysis, especially during specimen collection, handling, and transportation."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 12-14",
+      "question": "A cerebrospinal fluid sample appears turbid with elevated neutrophils. The MOST likely diagnosis is:",
+      "options": [
+        "Viral meningitis",
+        "Bacterial meningitis",
+        "Multiple sclerosis",
+        "Subarachnoid hemorrhage"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Bacterial meningitis commonly presents with turbid CSF and neutrophilic pleocytosis."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 12-14",
+      "question": "Failure to run quality control before patient testing may result in:",
+      "options": [
+        "Improved turnaround time only",
+        "Undetected analytical errors",
+        "Reduced specimen volume",
+        "Automatic analyzer shutdown"
+      ],
+      "correctAnswer": "B",
+      "explanation": "QC ensures analytical reliability before patient results are released."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 12-14",
+      "question": "A senior laboratory scientist delegates malaria microscopy to an untrained intern without supervision. This primarily violates:",
+      "options": [
+        "Instrument calibration policy",
+        "Professional accountability and competency standards",
+        "Blood transfusion compatibility rules",
+        "Specimen transport guidelines"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Delegation without competency verification compromises patient safety and breaches professional practice standards."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory analyzer suddenly produces patient sodium results significantly lower than previous trends, while QC remains within range. The MOST likely cause is:",
+      "options": [
+        "Calibration failure",
+        "Sample dilution error",
+        "Internal QC contamination",
+        "Incorrect wavelength selection"
+      ],
+      "correctAnswer": "B",
+      "explanation": "When QC remains acceptable but patient samples show unexpected trends, pre-analytical issues such as dilution from IV fluid contamination should be suspected."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood donor develops dizziness and pallor during donation. The FIRST action should be to:",
+      "options": [
+        "Continue blood collection slowly",
+        "Immediately stop donation and position donor safely",
+        "Discard the blood unit instantly",
+        "Administer antibiotics"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Donor safety is the priority during adverse donor reactions. Blood collection should cease immediately and supportive care initiated."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 12-14",
+      "question": "Repeated contamination of urine cultures from a ward is MOST likely due to:",
+      "options": [
+        "Incorrect incubator temperature",
+        "Poor specimen collection technique",
+        "Excess anticoagulant in urine",
+        "Centrifuge malfunction"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Improper midstream urine collection commonly leads to contamination with normal flora."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory scientist notices that expired reagents are still in active use. The BEST immediate response is to:",
+      "options": [
+        "Ignore if controls pass",
+        "Continue testing pending stock replacement",
+        "Withdraw reagents and notify supervision",
+        "Dilute the reagents before use"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Expired reagents may compromise analytical integrity and should be removed immediately from service."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 12-14",
+      "question": "Which parameter is MOST affected by delayed separation of serum from cells?",
+      "options": [
+        "Sodium",
+        "Potassium",
+        "Chloride",
+        "Calcium"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Continued cellular metabolism and leakage increase serum potassium when separation is delayed."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 12-14",
+      "question": "An ESR sample collected in EDTA is rejected primarily because:",
+      "options": [
+        "EDTA destroys erythrocytes immediately",
+        "ESR requires anticoagulant dilution ratio accuracy",
+        "EDTA causes clot formation",
+        "ESR can only use serum samples"
+      ],
+      "correctAnswer": "B",
+      "explanation": "ESR testing depends on correct blood-to-anticoagulant ratio, typically sodium citrate."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 12-14",
+      "question": "A microbiology incubator temperature rises above recommended range overnight. The MOST critical concern is:",
+      "options": [
+        "Increased electricity usage",
+        "Altered organism growth characteristics",
+        "Reduced microscope lifespan",
+        "Delayed staff resumption time"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Temperature deviations affect bacterial growth, viability, and diagnostic interpretation."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 12-14",
+      "question": "Which situation BEST demonstrates post-analytical laboratory error?",
+      "options": [
+        "Hemolyzed specimen collection",
+        "Incorrect reagent preparation",
+        "Wrong patient result transcription",
+        "Poor centrifugation speed"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Post-analytical errors occur after testing and commonly involve reporting or transcription mistakes."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 12-14",
+      "question": "A patient with prolonged bleeding time but normal PT and APTT MOST likely has:",
+      "options": [
+        "Platelet dysfunction",
+        "Factor VII deficiency",
+        "Hemophilia A",
+        "Vitamin K deficiency"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Bleeding time assesses platelet function and vascular integrity, unlike PT/APTT which assess coagulation pathways."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 12-14",
+      "question": "During internal QC review, alternating high and low control values around the mean MOST likely indicate:",
+      "options": [
+        "Systematic error",
+        "Random analytical error",
+        "Stable calibration",
+        "Reagent standardization success"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Erratic fluctuation around the mean is characteristic of random error."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 12-14",
+      "question": "A scientist accidentally sustains a needle-stick injury while processing HIV samples. The FIRST priority is to:",
+      "options": [
+        "Continue testing before reporting",
+        "Immediately wash area and report exposure",
+        "Dispose the needle secretly",
+        "Request immediate transfer from the laboratory"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Immediate first aid and exposure reporting are critical components of occupational exposure management."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 12-14",
+      "question": "A CSF specimen from a patient with suspected meningitis arrives with insufficient volume for all requested investigations. Which test should receive highest priority?",
+      "options": [
+        "Protein estimation",
+        "Glucose analysis",
+        "Gram stain and culture",
+        "Cell count only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Microbiological identification is critical because it directly guides urgent antimicrobial therapy."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 12-14",
+      "question": "A supervisor discovers that calibration records were falsified by a staff member. The MOST appropriate action is to:",
+      "options": [
+        "Ignore if patient results appear normal",
+        "Repeat documentation only",
+        "Initiate investigation and corrective action",
+        "Delete previous records entirely"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Falsification of laboratory records compromises accreditation, patient safety, and professional ethics."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood bank refrigerator alarm system is important primarily because it:",
+      "options": [
+        "Improves blood color appearance",
+        "Detects unauthorized staff entry only",
+        "Monitors temperature excursions promptly",
+        "Reduces centrifugation time"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Continuous monitoring protects blood products from unsafe storage conditions."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory receives two unlabeled blood specimens from the same ward. The BEST action is to:",
+      "options": [
+        "Label based on ward register assumption",
+        "Process urgently to avoid delay",
+        "Reject specimens and request recollection",
+        "Separate samples according to blood group"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Unlabeled specimens pose severe patient identification risks and should never be processed."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 12-14",
+      "question": "A chemistry analyzer begins producing progressively elevated sodium values for both patient samples and QC materials after reagent replacement. The MOST likely cause is:",
+      "options": [
+        "Specimen hemolysis",
+        "Calibration bias introduced during reagent lot change",
+        "Delayed serum separation",
+        "Random analytical variation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "When both QC and patient results shift in the same direction after reagent replacement, systematic calibration bias associated with lot transition is strongly suspected."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood specimen collected from a patient receiving intravenous fluids shows markedly reduced hematocrit, sodium, and protein levels. The MOST probable pre-analytical error is:",
+      "options": [
+        "Excess anticoagulant exposure",
+        "Improper centrifugation speed",
+        "Collection proximal to IV infusion site",
+        "Delayed specimen transport"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Blood drawn near active IV infusions may become diluted, causing falsely decreased analyte concentrations."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 12-14",
+      "question": "During malaria parasite microscopy review, a senior scientist observes ring forms mistaken for stain precipitates by junior staff. The MOST effective corrective measure is:",
+      "options": [
+        "Increasing microscope illumination intensity only",
+        "Immediate suspension of malaria testing",
+        "Competency retraining with validated slide panels",
+        "Switching exclusively to rapid diagnostic tests"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Competency assessment using standardized slide panels improves recognition accuracy and reduces interpretive errors."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory records repeated “clotted sample” rejection from ICU specimens collected in EDTA tubes. The MOST likely contributing factor is:",
+      "options": [
+        "Underfilling of EDTA tubes with delayed mixing",
+        "Excess centrifugation force",
+        "Excessive refrigeration immediately after collection",
+        "Increased plasma viscosity alone"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Improper blood-to-anticoagulant ratio combined with inadequate inversion promotes clot formation."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 12-14",
+      "question": "An internal QC chart demonstrates ten consecutive control values on one side of the mean without exceeding 2SD. This pattern suggests:",
+      "options": [
+        "Random instability only",
+        "Analytical precision improvement",
+        "Systematic shift requiring investigation",
+        "Acceptable statistical coincidence"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The Westgard 10x rule indicates persistent systematic bias even when controls remain within acceptable SD limits."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 12-14",
+      "question": "A blood bank scientist detects weak agglutination during crossmatching despite compatible ABO grouping. The MOST appropriate concern is:",
+      "options": [
+        "Lipemic plasma interference only",
+        "Presence of clinically significant irregular antibodies",
+        "Excess anticoagulant contamination",
+        "Analyzer wavelength instability"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Weak incompatible reactions may indicate unexpected alloantibodies capable of causing hemolytic transfusion reactions."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory refrigerator temperature fluctuates repeatedly between 1°C and 10°C over several days. The LONGEST-term risk is:",
+      "options": [
+        "Increased reagent coloration",
+        "Loss of analyte stability and reagent integrity",
+        "Excess specimen coagulation only",
+        "Reduced microscope calibration accuracy"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Repeated temperature excursions gradually compromise reagent performance and specimen reliability."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 12-14",
+      "question": "A scientist reports critically low platelet count from an EDTA sample showing platelet clumping on smear review. The MOST appropriate next step is:",
+      "options": [
+        "Release result immediately as thrombocytopenia",
+        "Repeat analysis using citrate-anticoagulated specimen",
+        "Average platelet counts from multiple runs",
+        "Increase analyzer aspiration volume"
+      ],
+      "correctAnswer": "B",
+      "explanation": "EDTA-induced platelet clumping may cause pseudothrombocytopenia requiring recollection in citrate."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 12-14",
+      "question": "Which laboratory occurrence MOST strongly threatens accreditation status?",
+      "options": [
+        "Delayed tea break documentation",
+        "Single mislabeled reagent bottle corrected immediately",
+        "Repeated failure to document corrective actions after QC rejection",
+        "Temporary internet downtime during result entry"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Failure to investigate and document corrective action undermines quality management system credibility."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 12-14",
+      "question": "A CSF specimen arrives two hours late without temperature control for suspected meningitis investigation. The MOST vulnerable laboratory component is:",
+      "options": [
+        "CSF protein concentration",
+        "Gram stain morphology",
+        "Bacterial viability for culture",
+        "Opening pressure interpretation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Delayed transport significantly reduces survival of fragile bacterial pathogens, especially Neisseria meningitidis."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory scientist notices that daily QC failures occur only during night shifts on the same analyzer. The MOST appropriate initial investigation should focus on:",
+      "options": [
+        "Manufacturer recall exclusively",
+        "Staff operational practices and environmental consistency",
+        "Immediate analyzer disposal",
+        "Patient demographic distribution"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Shift-specific QC failure patterns commonly suggest operational or environmental inconsistencies."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 12-14",
+      "question": "A microbiology culture yields mixed heavy bacterial growth from a catheter urine specimen. The MOST defensible interpretation is:",
+      "options": [
+        "Confirmed septicemia",
+        "Significant monomicrobial infection",
+        "Possible contamination requiring clinical correlation",
+        "Definite multidrug-resistant infection"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Mixed heavy growth often suggests contamination unless supported by clinical evidence."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 12-14",
+      "question": "An analyzer continues patient testing despite failed QC because the operator believes the deviation is clinically insignificant. This primarily represents failure of:",
+      "options": [
+        "Analytical sensitivity",
+        "Professional judgment and quality governance",
+        "Reagent stability assessment",
+        "Specimen accessioning procedure"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Releasing results after unresolved QC failure violates laboratory quality management principles."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 12-14",
+      "question": "Which situation MOST strongly suggests analytical carryover contamination?",
+      "options": [
+        "Elevated QC variance after calibration",
+        "Sequential extreme high-to-normal patient results with unexpected elevation",
+        "Uniformly low patient values across all samples",
+        "Repeated specimen clot detection alarms"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Carryover occurs when analytes from a highly concentrated specimen contaminate subsequent samples."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 12-14",
+      "question": "A senior laboratory scientist overrides a critical potassium result without repeat verification because the patient appears clinically stable. This action MOST seriously compromises:",
+      "options": [
+        "Turnaround efficiency",
+        "Interdepartmental communication",
+        "Patient safety and result reliability",
+        "Instrument throughput capacity"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Critical values require verification protocols regardless of clinical assumptions to avoid catastrophic patient harm."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 12-14",
+      "question": "A laboratory repeatedly experiences QC failures immediately after reagent lot changes despite acceptable analyzer performance. The MOST likely underlying issue is:",
+      "options": [
+        "Staff attendance variation",
+        "Inadequate reagent lot verification",
+        "Excess specimen volume",
+        "Delayed result authorization"
+      ],
+      "correctAnswer": "B",
+      "explanation": "New reagent lots should undergo verification before routine implementation to identify systematic bias."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 12-14",
+      "question": "A supervisor discovers that a staff member routinely signs QC records for tests not personally performed. This primarily represents:",
+      "options": [
+        "Documentation efficiency",
+        "Professional misconduct and traceability failure",
+        "Acceptable delegation practice",
+        "Internal communication challenge"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Signing records for work not performed compromises accountability and audit trail integrity."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 12-14",
+      "question": "EDTA-induced platelet clumping can result in falsely low automated platelet counts.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Platelet clumps may not be counted accurately by automated analyzers, causing pseudothrombocytopenia."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 12-14",
+      "question": "During accreditation preparation, an auditor requests evidence that corrective actions implemented after QC failures were effective. Which document BEST demonstrates compliance?",
+      "options": [
+        "Daily attendance register",
+        "Inventory consumption report",
+        "Corrective action follow-up and effectiveness review records",
+        "Duty roster"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Effectiveness review confirms that corrective actions resolved the root cause and prevented recurrence."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 12-14",
+      "question": "A senior scientist notices that turnaround times have improved significantly after staff stopped performing mandatory critical-result verification procedures. The GREATEST risk is:",
+      "options": [
+        "Increased reagent expenditure",
+        "Reduced analyzer lifespan",
+        "Release of clinically significant erroneous results",
+        "Excess specimen rejection"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Verification procedures exist to prevent reporting of critical analytical or clerical errors that may harm patients."
+    }
+  ],
+  "GL 15-16": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 15-16",
+      "question": "Following installation of a new reagent lot, internal QC results for ALT shift upward but remain within ±2SD limits. Patient values also trend higher than historical averages. The MOST appropriate action is:",
+      "options": [
+        "Continue testing because QC is technically acceptable",
+        "Repeat all patient samples only",
+        "Investigate possible reagent lot bias before releasing results",
+        "Adjust patient reference intervals immediately"
+      ],
+      "correctAnswer": "C",
+      "explanation": "A consistent directional shift after reagent lot change suggests systematic bias despite acceptable QC limits."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 15-16",
+      "question": "A blood gas specimen transported without ice arrives 45 minutes after collection. Which parameter is MOST likely to be falsely decreased?",
+      "options": [
+        "pCO₂",
+        "pH",
+        "Lactate",
+        "Glucose"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Ongoing cellular metabolism consumes glucose in improperly preserved blood gas samples."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory experiences recurrent false-positive blood culture contamination with coagulase-negative staphylococci. The MOST effective corrective strategy is:",
+      "options": [
+        "Increase incubation duration",
+        "Intensify aseptic skin preparation during collection",
+        "Replace all culture bottles immediately",
+        "Reduce blood collection volume"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Poor skin antisepsis is a major cause of blood culture contamination by skin flora."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 15-16",
+      "question": "A scientist validates a critically elevated potassium result without reviewing marked specimen hemolysis. This represents failure primarily in:",
+      "options": [
+        "Post-analytical authorization",
+        "Instrument calibration",
+        "Internal quality control",
+        "Pre-analytical specimen assessment integration"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Hemolysis must be correlated with chemistry results before validation to prevent pseudohyperkalemia reporting."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory’s external quality assessment performance suddenly deteriorates while internal QC remains stable. The MOST likely explanation is:",
+      "options": [
+        "Consistent calibration offset undetected internally",
+        "Random transcription errors only",
+        "Excessive centrifuge vibration",
+        "Increased sample rejection rate"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Stable internal QC does not exclude systematic calibration bias revealed by external proficiency testing."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 15-16",
+      "question": "A patient with chronic iron deficiency anemia demonstrates poor response to oral iron therapy despite documented adherence. Which laboratory investigation would MOST appropriately guide further evaluation?",
+      "options": [
+        "Reticulocyte production assessment",
+        "Random blood glucose measurement",
+        "ESR alone",
+        "Platelet aggregation study"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Reticulocyte response helps determine whether marrow erythropoietic response is occurring following iron therapy."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 15-16",
+      "question": "An analyzer repeatedly flags platelet clumps despite normal smear findings and acceptable anticoagulant ratio. The MOST appropriate next investigation is:",
+      "options": [
+        "Analyzer maintenance and aperture evaluation",
+        "Immediate platelet transfusion recommendation",
+        "Manual ESR verification",
+        "Refrigeration of all EDTA specimens"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Persistent false platelet flagging may indicate analyzer detection or aperture issues."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 15-16",
+      "question": "A transfusion reaction investigation reveals positive direct antiglobulin test after incompatible transfusion. This MOST strongly indicates:",
+      "options": [
+        "Platelet refractoriness",
+        "Immune-mediated hemolysis",
+        "Citrate toxicity",
+        "Delayed coagulation activation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Positive DAT following transfusion suggests antibody-mediated red cell destruction."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 15-16",
+      "question": "Which situation MOST strongly compromises traceability within a laboratory quality management system?",
+      "options": [
+        "Temporary LIS downtime with backup documentation",
+        "Missing temperature records for reagent storage",
+        "Delayed staff appraisal completion",
+        "Reduced outpatient specimen volume"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Absence of environmental monitoring records compromises auditability and traceability."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior scientist discovers that night-shift staff bypass delta checks to reduce turnaround time. The GREATEST risk is:",
+      "options": [
+        "Reduced reagent consumption efficiency",
+        "Failure to identify clinically significant discrepancies",
+        "Increased calibration frequency",
+        "Excessive analyzer downtime"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Delta checks detect unexpected patient-result changes that may indicate error or critical clinical deterioration."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 15-16",
+      "question": "A microbiology laboratory receives a CSF specimen with insufficient volume for all requested investigations. The BEST priority is to:",
+      "options": [
+        "Perform Gram stain and culture first",
+        "Allocate equal volume to all departments",
+        "Reject specimen automatically",
+        "Prioritize chemistry analysis exclusively"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Microbiological evaluation is critical in suspected meningitis because pathogen identification directly guides urgent therapy."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory implementing ISO 15189 standards should regard corrective action as:",
+      "options": [
+        "Documentation after disciplinary action only",
+        "Elimination of nonconformity causes to prevent recurrence",
+        "Automatic equipment replacement",
+        "Daily calibration adjustment procedure"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Corrective action addresses root causes of quality failures to prevent repeated occurrence."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 15-16",
+      "question": "An unexpectedly prolonged APTT corrects after mixing study with normal plasma. This MOST likely suggests:",
+      "options": [
+        "Lupus anticoagulant presence",
+        "Severe liver disease",
+        "Factor deficiency state",
+        "Disseminated intravascular coagulation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Correction after mixing indicates replacement of deficient coagulation factors rather than inhibitor presence."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory supervisor notices that critical values are documented but clinicians are not consistently notified. This primarily represents failure in:",
+      "options": [
+        "Result interpretation",
+        "Critical value communication protocol",
+        "Instrument analytical sensitivity",
+        "Reagent traceability management"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Critical values require documented communication to responsible clinicians for timely intervention."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 15-16",
+      "question": "An automated chemistry analyzer demonstrates increasing imprecision at high analyte concentrations while low-level controls remain stable. The MOST appropriate concern is:",
+      "options": [
+        "Analytical measurement range limitation",
+        "Specimen labeling inconsistency",
+        "Inadequate phlebotomy technique",
+        "Improper barcode alignment"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Loss of precision at high concentrations may indicate assay linearity or analytical measurement range limitations."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory receives repeated complaints of falsely low glucose results from specimens transported from distant clinics. Internal QC and calibration remain acceptable. The MOST likely underlying issue is:",
+      "options": [
+        "Glycolysis due to delayed specimen processing",
+        "Incorrect spectrophotometer wavelength",
+        "Reagent carryover contamination",
+        "Excess centrifugation speed"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Delayed plasma separation allows continued cellular glucose consumption, producing falsely low glucose levels."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory scientist observes gradual downward drift of hemoglobin QC values over two weeks affecting both control levels. The MOST probable cause is:",
+      "options": [
+        "Random pipetting inconsistency",
+        "Transient electrical interruption",
+        "Progressive calibration instability",
+        "Platelet aggregation artifact"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Consistent directional drift affecting multiple QC levels suggests systematic calibration deterioration."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 15-16",
+      "question": "A patient sample demonstrates lipemia severe enough to interfere with photometric assays. The MOST appropriate corrective approach is:",
+      "options": [
+        "Release result with no comment",
+        "Perform ultracentrifugation or suitable interference reduction procedure",
+        "Average repeated analyzer results",
+        "Dilute specimen with distilled water only"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Lipemia interferes with light transmission and should be managed using validated interference reduction methods."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory audit reveals that corrective actions are documented but root cause analyses are routinely omitted. This MOST strongly suggests weakness in:",
+      "options": [
+        "Equipment decontamination procedures",
+        "Internal communication channels",
+        "Quality management system effectiveness",
+        "Inventory management policy only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Corrective action without root cause analysis fails to prevent recurrence of nonconformities."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 15-16",
+      "question": "An HIV-positive patient on antiretroviral therapy demonstrates sustained viral load suppression over two years. However, serial monitoring reveals a progressive decline in CD4 count. The laboratory has confirmed analytical validity of all results. Which interpretation is MOST appropriate?",
+      "options": [
+        "Successful virological control completely excludes disease progression",
+        "The findings suggest possible immunologic non-response or other underlying clinical factors requiring further evaluation",
+        "The CD4 decline automatically confirms laboratory analytical error",
+        "Viral load results should be disregarded because CD4 count is the more reliable indicator"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Some patients achieve virological suppression without adequate immune recovery. Persistent CD4 decline despite suppressed viral load warrants further clinical investigation for immunologic non-response, co-morbidities, or other contributing factors."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory scientist validates incompatible crossmatch results because emergency blood is urgently requested. This action MOST seriously violates:",
+      "options": [
+        "Turnaround optimization policy",
+        "Blood inventory balancing procedure",
+        "Patient transfusion safety principles",
+        "Specimen accessioning workflow"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Compatibility testing cannot be ignored except under documented emergency-release protocols with clinician authorization."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 15-16",
+      "question": "A chemistry analyzer shows excellent precision but consistently inaccurate patient results compared with peer laboratories. This primarily indicates poor:",
+      "options": [
+        "Analytical sensitivity",
+        "Accuracy despite acceptable precision",
+        "Reagent stability during storage",
+        "Specimen centrifugation efficiency"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Precision reflects reproducibility, while accuracy reflects closeness to true value."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 15-16",
+      "question": "Which laboratory situation MOST strongly suggests post-analytical rather than analytical failure?",
+      "options": [
+        "Persistent reagent deterioration",
+        "Incorrect sample-to-anticoagulant ratio",
+        "Transcription of result into wrong patient file",
+        "Improper incubation temperature"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Post-analytical errors occur after testing and frequently involve reporting inaccuracies."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 15-16",
+      "question": "A prolonged PT and APTT with reduced fibrinogen and elevated D-dimer MOST strongly support:",
+      "options": [
+        "Isolated factor VIII deficiency",
+        "Platelet storage pool disease",
+        "Chronic iron deficiency anemia",
+        "Disseminated intravascular coagulation"
+      ],
+      "correctAnswer": "D",
+      "explanation": "DIC produces widespread coagulation activation with consumption of clotting factors and fibrinolysis."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory introduces a new analyzer without parallel comparison studies against the previous system. The MOST important risk is:",
+      "options": [
+        "Reduced electrical efficiency",
+        "Undetected analytical bias affecting patient comparability",
+        "Increased specimen transportation time",
+        "Delayed refrigerator monitoring"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Method comparison studies verify continuity and comparability between analytical systems."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 15-16",
+      "question": "An unexpectedly elevated potassium result is reported from a sample with prolonged tourniquet application and fist clenching. The MOST likely explanation is:",
+      "options": [
+        "True acute renal failure only",
+        "Delayed analyzer aspiration",
+        "Pre-analytical pseudohyperkalemia",
+        "Internal QC deterioration"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Tourniquet stasis and fist clenching increase local potassium release."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 15-16",
+      "question": "A microbiology laboratory repeatedly identifies “mixed coliform growth” from blood cultures across several wards. The MOST urgent investigation should focus on:",
+      "options": [
+        "Blood culture collection contamination practices",
+        "Microscope lens alignment",
+        "Automated ESR calibration",
+        "Differential count reference intervals"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Widespread mixed growth patterns strongly suggest collection-related contamination."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior scientist intentionally suppresses abnormal QC documentation to avoid accreditation queries. This primarily constitutes:",
+      "options": [
+        "Minor procedural oversight",
+        "Acceptable temporary quality adjustment",
+        "Professional misconduct and quality system breach",
+        "Internal communication delay only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Deliberate concealment of QC failure undermines laboratory integrity and patient safety."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 15-16",
+      "question": "A CSF specimen for suspected bacterial meningitis is refrigerated before culture setup. The MOST important potential consequence is:",
+      "options": [
+        "Improved bacterial proliferation",
+        "Reduced viability of fastidious organisms",
+        "Increased glucose stability only",
+        "Enhanced Gram stain clarity"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Certain meningitis pathogens are highly temperature sensitive and may lose viability during refrigeration."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 15-16",
+      "question": "An analyzer demonstrates acceptable QC but increasing patient complaints reveal clinically inconsistent thyroid results. The MOST appropriate next step is:",
+      "options": [
+        "Ignore complaints because QC passed",
+        "Suspend all endocrine testing permanently",
+        "Repeat QC using same control material only",
+        "Conduct method correlation and clinical review investigation"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Acceptable QC alone does not exclude method bias or calibration-related clinical inconsistency."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory introduces a new high-sensitivity assay. During verification studies, precision and accuracy are acceptable, but clinically significant positive samples near the decision threshold are frequently missed. Which performance characteristic requires urgent review?",
+      "options": [
+        "Analytical sensitivity",
+        "Reagent storage temperature",
+        "Turnaround time",
+        "Specimen accessioning process"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Failure to detect clinically important low-level positives suggests inadequate analytical sensitivity despite acceptable precision and accuracy."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 15-16",
+      "question": "During external quality assessment review, a laboratory consistently reports results one standard deviation higher than peer laboratories across multiple analytes. This MOST strongly suggests:",
+      "options": [
+        "Random operator transcription error",
+        "Systematic calibration bias",
+        "Delayed sample centrifugation",
+        "Internal QC deterioration only"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Consistent deviation in one direction across analytes suggests systematic analytical bias rather than random error."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 15-16",
+      "question": "A blood bank scientist identifies weak mixed-field agglutination during ABO grouping. The MOST appropriate initial consideration is:",
+      "options": [
+        "Instrument photometer malfunction",
+        "Possible recent transfusion or dual red cell population",
+        "Excess anticoagulant concentration",
+        "Platelet satellitism phenomenon"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Mixed-field reactions may occur following transfusion, stem cell transplantation, or chimerism."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory repeatedly experiences specimen rejection due to clot formation in coagulation tubes despite correct fill volume. The MOST likely overlooked factor is:",
+      "options": [
+        "Delayed tube inversion after collection",
+        "Excess centrifuge acceleration",
+        "Incorrect analyzer wavelength",
+        "Prolonged refrigeration before testing"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Failure to mix citrate tubes immediately may allow partial clot formation."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 15-16",
+      "question": "A supervisor discovers that corrective actions are implemented after QC failures but effectiveness is never reassessed. This primarily weakens:",
+      "options": [
+        "Preventive maintenance scheduling",
+        "Personnel competency documentation",
+        "Continuous quality improvement process",
+        "Blood inventory reconciliation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Corrective action requires follow-up evaluation to verify sustained effectiveness."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 15-16",
+      "question": "A CSF specimen for suspected meningococcal meningitis arrives heavily bloodstained after traumatic lumbar puncture. Which finding would MOST strongly still support bacterial meningitis?",
+      "options": [
+        "Markedly elevated neutrophil count",
+        "Reduced erythrocyte sedimentation rate",
+        "Decreased platelet estimate",
+        "Increased reticulocyte count"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Neutrophilic pleocytosis remains highly suggestive of bacterial meningitis even in traumatic taps."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory scientist validates significantly elevated AST and LDH results without reviewing severe hemolysis indices. The MOST important overlooked issue is:",
+      "options": [
+        "Reagent carryover contamination",
+        "Pseudoelevation from intracellular enzyme release",
+        "Delayed specimen accessioning",
+        "Excessive plasma fibrin formation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Hemolysis releases intracellular enzymes including AST and LDH, falsely increasing measured values."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 15-16",
+      "question": "A microbiology laboratory notices sudden reduction in antimicrobial susceptibility across unrelated organisms after media preparation changes. The MOST likely cause is:",
+      "options": [
+        "Incorrect media preparation or potency alteration",
+        "Automated ESR calibration error",
+        "Excessive room illumination",
+        "Hematology analyzer aperture obstruction"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Media composition changes can alter antimicrobial diffusion and susceptibility interpretation."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 15-16",
+      "question": "A patient demonstrates prolonged APTT that fails to correct during mixing study. This MOST strongly suggests:",
+      "options": [
+        "Isolated fibrinogen deficiency",
+        "Iron deficiency anemia",
+        "Coagulation factor deficiency only",
+        "Presence of coagulation inhibitor"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Failure of correction after mixing indicates inhibitor activity such as lupus anticoagulant."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior scientist authorizes release of critical troponin results despite unresolved QC failure because repeat reagents are unavailable. This primarily represents failure in:",
+      "options": [
+        "Ethical laboratory governance",
+        "Centrifugation protocol compliance",
+        "LIS connectivity monitoring",
+        "Specimen transportation procedure"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Releasing patient results during unresolved QC failure jeopardizes patient safety and professional integrity."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory receives accreditation findings showing excellent analytical performance but poor documentation of competency assessments. The MOST significant risk is:",
+      "options": [
+        "Reduced analyzer throughput",
+        "Inability to demonstrate staff competence and regulatory compliance",
+        "Increased reagent consumption",
+        "Excessive specimen rejection"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Competency documentation is essential for accreditation compliance and assurance of personnel capability."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory repeatedly experiences falsely prolonged coagulation results from samples transported through pneumatic tube systems. The MOST likely mechanism is:",
+      "options": [
+        "Mechanical activation or partial clot formation during transport",
+        "Reduced analyzer optical sensitivity",
+        "Excess anticoagulant evaporation",
+        "Platelet satellitism artifact only"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Agitation during transport may activate coagulation pathways or create microclots."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 15-16",
+      "question": "An HIV viral load analyzer passes all controls, yet multiple patient specimens produce implausibly identical values. The MOST appropriate concern is:",
+      "options": [
+        "Random specimen contamination",
+        "Data transmission or software integration failure",
+        "Delayed phlebotomy scheduling",
+        "Reduced reagent refrigeration"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Repeated identical patient values despite valid QC suggests LIS or analyzer software transmission issues."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory’s turnaround time improves significantly after bypassing mandatory second review of critical hematology results. The HIGHEST associated risk is:",
+      "options": [
+        "Reduced equipment lifespan",
+        "Increased specimen clotting",
+        "Failure to detect clinically significant analytical errors",
+        "Increased reagent consumption"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Independent review of critical results reduces risk of analytical or interpretive errors."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior laboratory scientist intentionally modifies QC target ranges to reduce frequency of QC rejection. This action MOST directly compromises:",
+      "options": [
+        "Specimen traceability only",
+        "Inventory management efficiency",
+        "Environmental monitoring compliance",
+        "Analytical integrity of the quality system"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Manipulating QC limits invalidates objective quality monitoring and undermines laboratory reliability."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 15-16",
+      "question": "A laboratory receives persistent complaints that HbA1c results from diabetic clinics are consistently lower than clinical expectations despite stable internal QC performance. The MOST appropriate next step is:",
+      "options": [
+        "Replace all diabetic clinic request forms",
+        "Review method traceability and perform external method comparison",
+        "Increase analyzer incubation temperature",
+        "Repeat only abnormal patient samples"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Clinically discordant but analytically stable HbA1c results may indicate calibration or traceability bias requiring method comparison studies."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 15-16",
+      "question": "A scientist notices that coagulation samples from one ward repeatedly produce shortened clotting times despite proper analyzer QC. The MOST likely explanation is:",
+      "options": [
+        "Partial clot formation before analysis",
+        "Excess citrate concentration in collection tubes",
+        "Heparin contamination from vascular access devices",
+        "Underfilled coagulation tubes causing excess anticoagulant effect"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Blood collected from heparinized lines may alter coagulation assay performance and produce misleading results."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 15-16",
+      "question": "A microbiology laboratory experiences sudden widespread false resistance patterns after introducing a new antibiotic disk lot. The MOST critical immediate action is:",
+      "options": [
+        "Continue testing while monitoring trends",
+        "Suspend susceptibility reporting pending verification studies",
+        "Reduce incubation duration temporarily",
+        "Repeat testing only for inpatient specimens"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Unexpected resistance shifts after disk-lot changes may reflect potency or manufacturing problems requiring immediate verification."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 15-16",
+      "question": "A chemistry analyzer demonstrates excellent correlation at normal analyte levels but progressively poor agreement at extreme concentrations. This MOST strongly suggests failure of:",
+      "options": [
+        "Analytical linearity validation",
+        "Specimen accessioning workflow",
+        "Internal temperature monitoring",
+        "Barcode synchronization process"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Poor agreement at concentration extremes indicates inadequate validation of analytical measurement range and linearity."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior laboratory scientist knowingly releases corrected patient reports without documenting amendments in the laboratory information system. This MOST seriously compromises:",
+      "options": [
+        "Specimen centrifugation traceability",
+        "Environmental monitoring standards",
+        "Audit trail integrity and result traceability",
+        "Internal reagent inventory reconciliation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Undocumented result amendments compromise accountability, traceability, and medico-legal defensibility."
+    }
+  ]
+};
+</script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "premium",
+  "storageKey": "medical_lab_mock_premium_v1",
+  "platformHeader": "Emerald Digital Academy Premium CBT",
+  "courseTitle": "Medical Laboratory Science Officers Cadre CBT Mock Examinations",
+  "createdBy": "Jacinta Njideka Ewuzie",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 25,
+  "reviewMinutes": 5,
+  "sessionPassword": "EDA-MLS-58291437",
+  "examStartTime": "2026-06-13T20:00:00+01:00",
+  "hardCutoff": "2026-06-13T20:45:00+01:00"
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span> minutes</strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 50) throw new Error(`Expected 50 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(base, new Date(APP.config.hardCutoff).getTime());
+  }
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "One attempt only";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState() {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber: APP.mode === "preview" ? incrementAttempts() : 1,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!window.QUESTION_BANK || typeof window.QUESTION_BANK !== "object") {
+    return renderLanding(`<div class="banner">Question bank failed to load. Keep <strong>questions-bank.js</strong> in the same folder as this file and reopen the page.</div>`);
+  }
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (!Array.isArray(window.QUESTION_BANK[gradeLevel]) || window.QUESTION_BANK[gradeLevel].length === 0) {
+    return renderLanding(`<div class="banner">No questions were found for the selected grade level.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      return renderLock("This attempt has already been used.", "A completed premium attempt cannot be reopened or restarted.");
+    }
+  }
+
+  initFreshState();
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = buildSessionQuestions(gradeLevel);
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Preview Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = String(APP.config.reviewMinutes);
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
